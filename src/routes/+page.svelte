@@ -2,6 +2,7 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import ProjectSection from '$lib/components/ProjectSection.svelte';
 	import PastProjectCard from '$lib/components/PastProjectCard.svelte';
+	import CardImage from '$lib/components/CardImage.svelte';
 	import ScrollReveal from '$lib/components/ScrollReveal.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import LinkPill from '$lib/components/LinkPill.svelte';
@@ -172,27 +173,38 @@
 			{#each collaborations as collab, i (collab.name)}
 				<ScrollReveal delay={i * 100}>
 					<article
-						class="border border-cream/5 rounded-sm p-6 md:p-8 bg-surface-elevated/50 transition-colors duration-300 hover:border-gold/20"
+						class="group h-full overflow-hidden border border-cream/5 rounded-sm bg-surface-elevated/50 transition-colors duration-300 hover:border-gold/20"
 						typeof="MusicGroup"
 					>
-						<p class="text-[10px] tracking-widest-plus uppercase text-gold mb-2" property="genre">
-							{collab.genre}
-						</p>
-						<h3 class="font-display text-xl md:text-2xl tracking-tight" property="name">
-							{collab.name}
-						</h3>
-						{#if collab.description}
-							<p class="mt-3 text-sm text-cream/50 leading-relaxed" property="description">
-								{collab.description}
+						<CardImage
+							src={collab.image}
+							width={collab.imageWidth}
+							height={collab.imageHeight}
+							alt={collab.imageAlt || collab.name}
+						/>
+						<div class="p-6 md:p-8">
+							<p
+								class="text-[10px] tracking-widest-plus uppercase text-gold mb-2"
+								property="genre"
+							>
+								{collab.genre}
 							</p>
-						{/if}
-						{#if collab.links.length > 0}
-							<nav class="mt-5 flex flex-wrap gap-2" aria-label="{collab.name} links">
-								{#each collab.links as link (link.url)}
-									<LinkPill label={link.label} url={link.url} />
-								{/each}
-							</nav>
-						{/if}
+							<h3 class="font-display text-xl md:text-2xl tracking-tight" property="name">
+								{collab.name}
+							</h3>
+							{#if collab.description}
+								<p class="mt-3 text-sm text-cream/50 leading-relaxed" property="description">
+									{collab.description}
+								</p>
+							{/if}
+							{#if collab.links.length > 0}
+								<nav class="mt-5 flex flex-wrap gap-2" aria-label="{collab.name} links">
+									{#each collab.links as link (link.url)}
+										<LinkPill label={link.label} url={link.url} />
+									{/each}
+								</nav>
+							{/if}
+						</div>
 					</article>
 				</ScrollReveal>
 			{/each}
@@ -242,20 +254,35 @@
 			{#each albumAppearances as appearance, i (appearance.artist + appearance.album)}
 				<ScrollReveal delay={i * 100}>
 					<article
-						class="border border-cream/5 rounded-sm p-6 md:p-8 bg-surface-elevated/50 transition-colors duration-300 hover:border-gold/20"
+						class="group h-full flex gap-5 md:gap-6 border border-cream/5 rounded-sm p-6 md:p-8 bg-surface-elevated/50 transition-colors duration-300 hover:border-gold/20"
 					>
-						<p class="text-[10px] tracking-widest-plus uppercase text-gold mb-2">
-							{appearance.genre}
-						</p>
-						<h3 class="font-display text-xl md:text-2xl tracking-tight">
-							{appearance.artist}
-						</h3>
-						<p class="mt-3 text-sm text-cream/50 leading-relaxed">
-							<em>{appearance.album}</em> ({appearance.year}) — {appearance.role}
-						</p>
-						<nav class="mt-5 flex flex-wrap gap-2" aria-label="{appearance.artist} links">
-							<LinkPill label="Bandcamp" url={appearance.url} />
-						</nav>
+						{#if appearance.image}
+							<div class="shrink-0 self-start w-24 md:w-32 aspect-square overflow-hidden rounded-sm">
+								<img
+									src={appearance.image}
+									width={appearance.imageWidth}
+									height={appearance.imageHeight}
+									alt={appearance.imageAlt || appearance.album}
+									loading="lazy"
+									decoding="async"
+									class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
+								/>
+							</div>
+						{/if}
+						<div class="min-w-0">
+							<p class="text-[10px] tracking-widest-plus uppercase text-gold mb-2">
+								{appearance.genre}
+							</p>
+							<h3 class="font-display text-xl md:text-2xl tracking-tight">
+								{appearance.artist}
+							</h3>
+							<p class="mt-3 text-sm text-cream/50 leading-relaxed">
+								<em>{appearance.album}</em> ({appearance.year}) — {appearance.role}
+							</p>
+							<nav class="mt-5 flex flex-wrap gap-2" aria-label="{appearance.artist} links">
+								<LinkPill label="Bandcamp" url={appearance.url} />
+							</nav>
+						</div>
 					</article>
 				</ScrollReveal>
 			{/each}
