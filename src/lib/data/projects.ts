@@ -12,6 +12,10 @@ export interface Collaboration {
 	name: string;
 	genre: string;
 	description?: string;
+	image?: string;
+	imageWidth?: number;
+	imageHeight?: number;
+	imageAlt?: string;
 	links: ProjectLink[];
 }
 
@@ -216,6 +220,10 @@ export const projects: MusicProject[] = [
 		name: 'ROYE',
 		genre: 'Shoegaze / Indie',
 		description: 'A dreampop shoegaze band based out of Prague.',
+		image: '/images/roye.jpg',
+		imageWidth: 866,
+		imageHeight: 577,
+		imageAlt: 'ROYE',
 		links: [
 			{ label: 'Bandcamp', url: 'https://roye4music.bandcamp.com/' },
 			{ label: 'Spotify', url: 'https://open.spotify.com/artist/29TlOlJBlZ6991QS6VouyZ' },
@@ -229,6 +237,10 @@ export const projects: MusicProject[] = [
 		name: 'Holy Fanda and the Reverends',
 		genre: 'Urban Hillbilly / Hardcore Americana',
 		description: 'Urban hillbilly and hardcore americana from Prague.',
+		image: '/images/holy-fanda.jpg',
+		imageWidth: 772,
+		imageHeight: 515,
+		imageAlt: 'Holy Fanda and the Reverends performing live',
 		albums: [
 			{ title: 'The End of the Road', year: 2026 },
 			{ title: 'I Will Go', year: 2022 },
@@ -247,6 +259,10 @@ export const projects: MusicProject[] = [
 		name: 'Analog Mountain',
 		genre: 'Dance Post-Punk',
 		description: 'Synth driven analog goodness.',
+		image: '/images/analog-mountain.jpg',
+		imageWidth: 720,
+		imageHeight: 480,
+		imageAlt: 'Analog Mountain logo',
 		links: [
 			{ label: 'Facebook', url: 'https://www.facebook.com/analogmountain' }
 		],
@@ -258,6 +274,10 @@ export const projects: MusicProject[] = [
 		genre: 'Alternative / Indie',
 		description:
 			'3 Americans, 1 Brit and 1 Czech who came together in Prague. Keyboard, cello, synthesizer, violin, drums and occasionally glockenspiel.',
+		image: '/images/ocean-versus-daughter.jpg',
+		imageWidth: 480,
+		imageHeight: 320,
+		imageAlt: 'Ocean Versus Daughter playing in the dark, lit by trails of light',
 		albums: [{ title: 'Slightly Parted', year: 2011 }],
 		links: [
 			{ label: 'Bandcamp', url: 'https://oceanversusdaughter.bandcamp.com' }
@@ -270,6 +290,10 @@ export const projects: MusicProject[] = [
 		genre: 'Gypsy Punk Accordion Rock',
 		description:
 			'East meets West gypsy punk accordion rock. Lively stage presence and shotgun delivery inspiring frenzied dancing and reckless abandon.',
+		image: '/images/tower-of-dudes.jpg',
+		imageWidth: 800,
+		imageHeight: 533,
+		imageAlt: 'The Tower of Dudes around a wrecked car with a TV in the engine bay, 2009',
 		albums: [
 			{ title: 'Make Your Own Culture', year: 2014 },
 			{ title: 'Reheat and Serve', year: 2011 },
@@ -345,6 +369,10 @@ export const collaborations: Collaboration[] = [
 		genre: 'Experimental Pop / Freak-Rock',
 		description:
 			'Experimental pop and freak-rock from Humboldt County, California, with a revolving collaborative approach to songwriting and performance.',
+		image: '/images/datura-blues.jpg',
+		imageWidth: 854,
+		imageHeight: 569,
+		imageAlt: 'Datura Blues as ghostly figures under the Milky Way',
 		links: [
 			{ label: 'Website', url: 'https://www.daturablues.com/' },
 			{ label: 'Bandcamp', url: 'https://daturablues.bandcamp.com/' }
@@ -355,6 +383,10 @@ export const collaborations: Collaboration[] = [
 		genre: 'Free Folk / Psychedelic Freak-Folk',
 		description:
 			'Intoxicating blends of finger-picked guitar, singing saw, electronics, flute and percussion. Self-described organic mossfolk.',
+		image: '/images/die-geister-beschworen.jpg',
+		imageWidth: 900,
+		imageHeight: 600,
+		imageAlt: 'Die Geister Beschwören artwork: a glowing red spiral',
 		links: [
 			{ label: 'Bandcamp', url: 'https://diegeisterbeschworen.bandcamp.com' }
 		]
@@ -368,6 +400,10 @@ export interface AlbumAppearance {
 	genre: string;
 	role: string;
 	url: string;
+	image?: string;
+	imageWidth?: number;
+	imageHeight?: number;
+	imageAlt?: string;
 }
 
 export const albumAppearances: AlbumAppearance[] = [
@@ -377,7 +413,11 @@ export const albumAppearances: AlbumAppearance[] = [
 		year: 2017,
 		genre: 'Alternative Folk',
 		role: 'Bass',
-		url: 'https://lunatraktors.bandcamp.com/album/new-myths-2017'
+		url: 'https://lunatraktors.bandcamp.com/album/new-myths-2017',
+		image: '/images/new-myths-cover.jpg',
+		imageWidth: 400,
+		imageHeight: 400,
+		imageAlt: 'New Myths album cover'
 	},
 	{
 		artist: 'Alasdair Bouch',
@@ -385,6 +425,10 @@ export const albumAppearances: AlbumAppearance[] = [
 		year: 2014,
 		genre: 'Folk',
 		role: 'Banjo',
-		url: 'https://alasdairbouch.bandcamp.com/album/go-forth'
+		url: 'https://alasdairbouch.bandcamp.com/album/go-forth',
+		image: '/images/go-forth-cover.jpg',
+		imageWidth: 400,
+		imageHeight: 400,
+		imageAlt: 'Go Forth album cover'
 	}
 ];
