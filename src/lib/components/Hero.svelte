@@ -1,26 +1,26 @@
-<section class="hero" aria-label="Introduction" role="banner">
+<section id="top" class="hero scroll-mt-20" aria-label="Introduction">
 	<div class="hero-content">
 		<!-- Logo: record + name side by side -->
 		<div class="hero-logo reveal-up" style="--d: 0s">
 			<!-- Vinyl record mark -->
 			<div class="hero-record">
 				<svg viewBox="-44 -48 88 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-					<circle cx="0" cy="0" r="38" fill="none" stroke="#cfa766" stroke-width="0.4" opacity="0.15"/>
-					<circle cx="0" cy="0" r="34" fill="none" stroke="#cfa766" stroke-width="0.3" opacity="0.2"/>
-					<circle cx="0" cy="0" r="30" fill="none" stroke="#cfa766" stroke-width="0.3" opacity="0.25"/>
-					<circle cx="0" cy="0" r="26" fill="none" stroke="#cfa766" stroke-width="0.4" opacity="0.3"/>
-					<circle cx="0" cy="0" r="36" fill="none" stroke="#cfa766" stroke-width="0.2" stroke-dasharray="1.5 3" opacity="0.12"/>
-					<circle cx="0" cy="0" r="32" fill="none" stroke="#cfa766" stroke-width="0.2" stroke-dasharray="1 2.5" opacity="0.1"/>
-					<circle cx="0" cy="0" r="28" fill="none" stroke="#cfa766" stroke-width="0.2" stroke-dasharray="2 4" opacity="0.1"/>
-					<circle cx="0" cy="0" r="40" fill="none" stroke="#cfa766" stroke-width="1" opacity="0.4"/>
-					<circle cx="0" cy="0" r="16" fill="none" stroke="#cfa766" stroke-width="0.6" opacity="0.5"/>
+					<circle cx="0" cy="0" r="38" fill="none" stroke="#cfa766" stroke-width="0.45" opacity="0.25"/>
+					<circle cx="0" cy="0" r="34" fill="none" stroke="#cfa766" stroke-width="0.35" opacity="0.3"/>
+					<circle cx="0" cy="0" r="30" fill="none" stroke="#cfa766" stroke-width="0.35" opacity="0.35"/>
+					<circle cx="0" cy="0" r="26" fill="none" stroke="#cfa766" stroke-width="0.45" opacity="0.42"/>
+					<circle cx="0" cy="0" r="36" fill="none" stroke="#cfa766" stroke-width="0.25" stroke-dasharray="1.5 3" opacity="0.2"/>
+					<circle cx="0" cy="0" r="32" fill="none" stroke="#cfa766" stroke-width="0.25" stroke-dasharray="1 2.5" opacity="0.18"/>
+					<circle cx="0" cy="0" r="28" fill="none" stroke="#cfa766" stroke-width="0.25" stroke-dasharray="2 4" opacity="0.18"/>
+					<circle cx="0" cy="0" r="40" fill="none" stroke="#cfa766" stroke-width="1.1" opacity="0.65"/>
+					<circle cx="0" cy="0" r="16" fill="none" stroke="#cfa766" stroke-width="0.7" opacity="0.65"/>
 					<circle cx="0" cy="0" r="15" fill="#12110f" stroke="none"/>
-					<circle cx="0" cy="0" r="15" fill="none" stroke="#cfa766" stroke-width="0.3" opacity="0.3"/>
-					<circle cx="0" cy="0" r="2" fill="#cfa766" opacity="0.3"/>
+					<circle cx="0" cy="0" r="15" fill="none" stroke="#cfa766" stroke-width="0.4" opacity="0.45"/>
+					<circle cx="0" cy="0" r="2" fill="#cfa766" opacity="0.5"/>
 
-					<line x1="28" y1="-42" x2="12" y2="-18" stroke="#cfa766" stroke-width="1" opacity="0.3"/>
-					<circle cx="12" cy="-18" r="1.5" fill="#cfa766" opacity="0.25"/>
-					<circle cx="30" cy="-44" r="3" fill="none" stroke="#cfa766" stroke-width="0.6" opacity="0.2"/>
+					<line x1="28" y1="-42" x2="12" y2="-18" stroke="#cfa766" stroke-width="1.1" opacity="0.45"/>
+					<circle cx="12" cy="-18" r="1.5" fill="#cfa766" opacity="0.4"/>
+					<circle cx="30" cy="-44" r="3" fill="none" stroke="#cfa766" stroke-width="0.7" opacity="0.35"/>
 				</svg>
 			</div>
 
@@ -32,32 +32,32 @@
 		</div>
 
 		<!-- Taglines nestled underneath -->
-		<div class="hero-rule reveal-up" style="--d: 0.6s" aria-hidden="true"></div>
-		<p class="hero-sub reveal-up" style="--d: 0.85s">Multi-instrumentalist</p>
-		<p class="hero-loc reveal-up" style="--d: 1s">Prague, Czech Republic</p>
+		<div class="hero-rule reveal-up" style="--d: 0.08s" aria-hidden="true"></div>
+		<p class="hero-sub reveal-up" style="--d: 0.14s">Multi-instrumentalist</p>
+		<p class="hero-loc reveal-up" style="--d: 0.2s">Prague, Czech Republic</p>
 	</div>
 
 	<!-- Scroll hint -->
-	<div class="scroll-hint reveal-up" style="--d: 2.2s" aria-hidden="true"></div>
+	<div class="scroll-hint reveal-up" style="--d: 0.26s" aria-hidden="true"></div>
 </section>
 
 <style>
 	.hero {
-		min-height: 100vh;
-		min-height: 100dvh;
+		min-height: 76vh;
+		min-height: 76dvh;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		padding: 0 1.5rem 6vh;
+		padding: 3rem 1.5rem 4rem;
 		position: relative;
 	}
 
 	@media (max-width: 767px) {
 		.hero {
 			min-height: auto;
-			padding-top: 10vh;
-			padding-bottom: 8vh;
+			padding-top: 3.5rem;
+			padding-bottom: 3rem;
 		}
 	}
 
@@ -175,11 +175,11 @@
 		background: linear-gradient(to bottom, rgba(207, 167, 102, 0.4), transparent);
 	}
 
-	/* Animation — slow theater-lights fade */
+	/* Animation — crisp entrance */
 	.reveal-up {
 		opacity: 0;
 		transform: translateY(0.5rem);
-		animation: revealUp 1.4s cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0s) forwards;
+		animation: revealUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0s) forwards;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
