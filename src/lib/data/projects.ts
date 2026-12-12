@@ -25,7 +25,6 @@ export interface MusicProject {
 	genre: string;
 	description?: string;
 	members?: { name: string; role: string }[];
-	quote?: string;
 	image?: string;
 	imageWidth?: number;
 	imageHeight?: number;
@@ -48,8 +47,6 @@ export const projects: MusicProject[] = [
 			{ name: 'Ludv\u00edk Jacek', role: 'Fiddle' },
 			{ name: 'Petr Pij\u00e1\u010dek', role: 'Upright Bass' }
 		],
-		quote:
-			'\u201CThis husband and wife fronted group make for the best old-time sound in Prague.\u201D',
 		image: '/images/tmsb-band.jpg',
 		imageWidth: 1600,
 		imageHeight: 1056,

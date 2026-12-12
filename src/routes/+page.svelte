@@ -74,23 +74,64 @@
 			<p class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-6">
 				About
 			</p>
+			<meta property="name" content="Nick Jennings" />
 			<p class="text-cream/85 text-lg md:text-xl leading-relaxed font-display">
-				Originally from Northern California, <span property="name">Nick Jennings</span> is a multi-instrumentalist
-				now based in <span property="homeLocation" typeof="Place"><span property="name">Prague, Czech Republic</span></span>.
+				Originally from Northern California, I'm a multi-instrumentalist working across old-time
+				folk, bluegrass, dark country, post-punk, and experimental electronica.
 			</p>
 			<p class="mt-4 text-cream/70 leading-relaxed md:text-lg md:leading-relaxed" property="description">
-				He plays drums, bass, banjo, guitar and synths in projects spanning
-				old-time folk and bluegrass, electronic post-punk, dark country, and experimental
-				electronica. Together with his wife Eliška, he fronts Table Mountain String Band,
-				alongside other groups and collaborations in Prague's music scene.
+				Together with my wife Eliška, I front Table Mountain String Band alongside other groups
+				and collaborations around Prague.
 			</p>
-			<p class="mt-4 text-cream/70 leading-relaxed md:text-lg md:leading-relaxed">
-				He has performed in the United States, Canada, France, England, Ireland, Norway,
-				Germany, Denmark, Slovakia, Poland, Austria, Switzerland, Romania, and Portugal.
-				Along the way, he has performed with Jarda Svoboda and Joe Vickers, and shared bills
-				with The Plastic People of the Universe, Psí vojáci, Slim Cessna's Auto Club, Traband, Frog Eyes, O'Death,
-				Division Men, and others.
-			</p>
+			<dl
+				class="mt-10 pt-8 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 text-left"
+				aria-label="Liner notes"
+			>
+				<div>
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+						Based in
+					</dt>
+					<dd class="text-sm text-cream/70 leading-relaxed">
+						<span property="homeLocation" typeof="Place"
+							><span property="name">Prague, Czech Republic</span></span
+						>
+					</dd>
+				</div>
+				<div>
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+						Instruments
+					</dt>
+					<dd class="text-sm text-cream/70 leading-relaxed">
+						Clawhammer banjo, upright bass, drums, guitar, resonator, synths
+					</dd>
+				</div>
+				<div>
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+						Active since
+					</dt>
+					<dd class="text-sm text-cream/70 leading-relaxed">
+						Late 1990s — SF Bay Area &amp; Prague
+					</dd>
+				</div>
+				<div>
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+						Touring
+					</dt>
+					<dd class="text-sm text-cream/70 leading-relaxed">
+						14 countries across Europe &amp; North America
+					</dd>
+				</div>
+				<div class="sm:col-span-2">
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+						Selected stages &amp; collaborations
+					</dt>
+					<dd class="text-sm text-cream/70 leading-relaxed">
+						Performed with Jarda Svoboda and Joe Vickers; shared bills with The Plastic People of
+						the Universe, Psí vojáci, Slim Cessna's Auto Club, Traband, Frog Eyes, O'Death,
+						Division Men, and others.
+					</dd>
+				</div>
+			</dl>
 		</ScrollReveal>
 		<div class="flex justify-center mt-16" aria-hidden="true">
 			<div class="w-12 h-px bg-gold/20"></div>
@@ -312,7 +353,8 @@
 					Get in Touch
 				</h2>
 				<p class="mt-4 text-cream/50 leading-relaxed max-w-md">
-					Want to collaborate, book a show, or just say hello? I'd love to hear from you.
+					I'd love to hear from you — open to show bookings, session work (banjo, upright bass,
+					drums, synths), collaborations, or just saying hello.
 				</p>
 				<a
 					href="mailto:info@nickjenningsmusic.com"
