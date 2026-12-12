@@ -9,11 +9,13 @@
 	import LinkPill from '$lib/components/LinkPill.svelte';
 	import {
 		currentProjects,
-		pastProjects,
+		pastProjectsWithPhotos,
+		earlierArchiveProjects,
 		collaborations,
 		musicOfSenegal,
 		albumAppearances,
-		getNickRole
+		getNickRole,
+		getProjectEra
 	} from '$lib/data/projects';
 
 	const jsonLd = {
@@ -276,12 +278,14 @@
 						class="group h-full overflow-hidden border border-cream/5 rounded-sm bg-surface-elevated/50 transition-colors duration-300 hover:border-gold/20"
 						typeof="MusicGroup"
 					>
-						<CardImage
-							src={collab.image}
-							width={collab.imageWidth}
-							height={collab.imageHeight}
-							alt={collab.imageAlt || collab.name}
-						/>
+						{#if collab.image}
+							<CardImage
+								src={collab.image}
+								width={collab.imageWidth}
+								height={collab.imageHeight}
+								alt={collab.imageAlt || collab.name}
+							/>
+						{/if}
 						<div class="p-6 md:p-8">
 							<p
 								class="text-[10px] tracking-widest-plus uppercase text-gold mb-2"
@@ -328,12 +332,69 @@
 			</h2>
 		</ScrollReveal>
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-			{#each pastProjects as project, i (project.id)}
+			{#each pastProjectsWithPhotos as project, i (project.id)}
 				<ScrollReveal delay={i * 100}>
 					<PastProjectCard {project} />
 				</ScrollReveal>
 			{/each}
 		</div>
+
+		{#if earlierArchiveProjects.length > 0}
+			<ScrollReveal>
+				<div class="mt-12 md:mt-16 pt-10 border-t border-cream/10">
+					<h3 class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-6">
+						Earlier Archive
+					</h3>
+					<ul class="divide-y divide-cream/10" aria-label="Earlier archive projects">
+						{#each earlierArchiveProjects as project (project.id)}
+							{@const era = getProjectEra(project)}
+							{@const role = getNickRole(project)}
+							<li
+								class="py-5 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8"
+								typeof="MusicGroup"
+							>
+								<div class="md:w-32 shrink-0 text-xs tracking-wider uppercase text-muted">
+									{era ?? 'Archive'}
+								</div>
+								<div class="min-w-0 flex-1">
+									<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+										<h4 class="font-display text-lg md:text-xl tracking-tight" property="name">
+											{project.name}
+										</h4>
+										<span class="text-[10px] tracking-widest-plus uppercase text-gold">
+											<span property="genre">{project.genre}</span>
+											{#if role}
+												<span class="text-cream/65"> · {role}</span>
+											{/if}
+										</span>
+									</div>
+									{#if project.description}
+										<p class="mt-1.5 text-sm text-cream/75 leading-relaxed" property="description">
+											{project.description}
+										</p>
+									{/if}
+									{#if project.albums && project.albums.length > 0}
+										<p class="mt-1.5 text-xs text-muted italic">
+											{project.albums.map((a) => `${a.title} (${a.year})`).join(' · ')}
+										</p>
+									{/if}
+								</div>
+								{#if project.links.length > 0}
+									<nav
+										class="mt-2 md:mt-0 shrink-0 flex flex-wrap gap-2"
+										aria-label="{project.name} links"
+									>
+										{#each project.links as link (link.url)}
+											<LinkPill label={link.label} url={link.url} />
+										{/each}
+									</nav>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</ScrollReveal>
+		{/if}
 	</section>
 
 	<section
@@ -388,6 +449,26 @@
 				</ScrollReveal>
 			{/each}
 		</div>
+		<ScrollReveal>
+			<div
+				class="mt-8 md:mt-10 border border-cream/10 rounded-sm px-6 py-5 bg-surface-elevated/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+			>
+				<div>
+					<p class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
+						Full Recorded Credits
+					</p>
+					<p class="text-sm text-cream/75 leading-relaxed">
+						Browse additional releases, guest spots, and session credits on Discogs.
+					</p>
+				</div>
+				<div class="shrink-0">
+					<LinkPill
+						label="Discogs"
+						url="https://www.discogs.com/artist/3471762-Nick-Jennings-2"
+					/>
+				</div>
+			</div>
+		</ScrollReveal>
 	</section>
 
 	<section
