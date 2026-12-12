@@ -13,7 +13,7 @@
 			property="image"
 			loading="lazy"
 			decoding="async"
-			class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.02]"
+			class="w-full h-full object-cover brightness-[0.96] transition-all duration-700 group-hover:brightness-100 group-hover:scale-[1.02]"
 		/>
 	{:else}
 		<svg

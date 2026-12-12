@@ -24,7 +24,7 @@
 			{project.name}
 		</h3>
 		{#if project.description}
-			<p class="mt-3 text-sm text-cream/50 leading-relaxed" property="description">
+			<p class="mt-3 text-sm text-cream/75 leading-relaxed" property="description">
 				{project.description}
 			</p>
 		{/if}

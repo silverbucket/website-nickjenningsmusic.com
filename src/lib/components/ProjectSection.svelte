@@ -1,10 +1,19 @@
 <script lang="ts">
-	import type { MusicProject } from '$lib/data/projects';
+	import type { ImagePosition, MusicProject } from '$lib/data/projects';
 	import LinkPill from './LinkPill.svelte';
 	import ScrollReveal from './ScrollReveal.svelte';
 
 	let { project, reversed = false }: { project: MusicProject; reversed?: boolean } = $props();
 
+	const objectPositionClass: Record<ImagePosition, string> = {
+		center: 'object-center',
+		left: 'object-left',
+		right: 'object-right',
+		top: 'object-top',
+		bottom: 'object-bottom'
+	};
+
+	const imagePosition = $derived(objectPositionClass[project.imagePosition ?? 'center']);
 	const hasRichContent = $derived(!!project.description || !!project.members || !!project.albums);
 </script>
 
@@ -27,7 +36,7 @@
 						alt={project.imageAlt || project.name}
 						property="image"
 						loading="lazy"
-						class="w-full aspect-[3/2] object-cover grayscale transition-all duration-700 hover:grayscale-0 hover:scale-[1.02]"
+						class="w-full aspect-[3/2] object-cover {imagePosition} brightness-[0.96] transition-all duration-700 hover:brightness-100 hover:scale-[1.02]"
 					/>
 				</ScrollReveal>
 			</div>
@@ -47,7 +56,7 @@
 						{project.name}
 					</h2>
 					{#if project.description}
-						<p class="mt-4 text-cream/70 leading-relaxed" property="description">
+						<p class="mt-4 text-cream/80 leading-relaxed" property="description">
 							{project.description}
 						</p>
 					{/if}
@@ -67,8 +76,8 @@
 							<ul class="space-y-1" aria-label="Releases">
 								{#each project.albums as album (album.title)}
 									<li class="text-sm" typeof="MusicAlbum" property="album">
-										<span class="text-cream/70 italic" property="name">{album.title}</span>
-										<span class="text-muted/60 text-xs ml-1"
+										<span class="text-cream/85 italic" property="name">{album.title}</span>
+										<span class="text-muted text-xs ml-1"
 											>(<time property="datePublished">{album.year}</time>)</span
 										>
 									</li>
@@ -105,7 +114,7 @@
 						{project.name}
 					</h2>
 					{#if project.description}
-						<p class="mt-4 text-cream/70 leading-relaxed" property="description">
+						<p class="mt-4 text-cream/80 leading-relaxed" property="description">
 							{project.description}
 						</p>
 					{/if}
@@ -128,8 +137,8 @@
 						<ul class="space-y-1" aria-label="Releases">
 							{#each project.albums as album (album.title)}
 								<li class="text-sm" typeof="MusicAlbum" property="album">
-									<span class="text-cream/70 italic" property="name">{album.title}</span>
-									<span class="text-muted/60 text-xs ml-1"
+									<span class="text-cream/85 italic" property="name">{album.title}</span>
+									<span class="text-muted text-xs ml-1"
 										>(<time property="datePublished">{album.year}</time>)</span
 									>
 								</li>
