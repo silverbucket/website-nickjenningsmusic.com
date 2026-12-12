@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Navbar from '$lib/components/Navbar.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import ProjectSection from '$lib/components/ProjectSection.svelte';
 	import PastProjectCard from '$lib/components/PastProjectCard.svelte';
@@ -6,7 +7,19 @@
 	import ScrollReveal from '$lib/components/ScrollReveal.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import LinkPill from '$lib/components/LinkPill.svelte';
-	import { currentProjects, pastProjects, collaborations, musicOfSenegal, albumAppearances } from '$lib/data/projects';
+	import {
+		currentProjects,
+		pastProjects,
+		collaborations,
+		musicOfSenegal,
+		albumAppearances,
+		type MusicProject
+	} from '$lib/data/projects';
+
+	function getProjectRole(project: MusicProject): string {
+		const nick = project.members?.find((member) => member.name === 'Nick Jennings');
+		return nick ? nick.role : 'Solo';
+	}
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -62,11 +75,14 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd)}<\/script>`}
 </svelte:head>
 
+<Navbar />
+
 <Hero />
 
-<main id="main-content">
+<main id="main-content" class="scroll-mt-20">
 	<section
-		class="py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-3xl mx-auto text-center"
+		id="about"
+		class="scroll-mt-20 py-14 md:py-20 lg:py-24 px-6 md:px-12 lg:px-24 max-w-3xl mx-auto text-center"
 		aria-label="About"
 		typeof="Person"
 	>
@@ -138,7 +154,36 @@
 		</div>
 	</section>
 
-	<section aria-label="Current Projects">
+	<section id="projects" class="scroll-mt-20" aria-labelledby="projects-heading">
+		<div class="pt-12 md:pt-16 pb-4 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+			<ScrollReveal>
+				<h2
+					id="projects-heading"
+					class="font-display text-2xl md:text-3xl tracking-tight text-center mb-8 md:mb-10"
+				>
+					Current Projects
+				</h2>
+				<nav
+					aria-label="Jump to current project"
+					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-5xl mx-auto"
+				>
+					{#each currentProjects as project (project.id)}
+						<a
+							href="#project-{project.id}"
+							class="group flex flex-col justify-between border border-cream/10 rounded-sm px-4 py-3 bg-surface-elevated/60 hover:border-gold/40 transition-colors duration-200"
+						>
+							<span class="font-display text-base text-cream group-hover:text-gold transition-colors duration-200">
+								{project.name}
+							</span>
+							<span class="mt-1 text-xs text-muted leading-snug">
+								{project.genre} · {getProjectRole(project)}
+							</span>
+						</a>
+					{/each}
+				</nav>
+			</ScrollReveal>
+		</div>
+
 		{#each currentProjects as project, i (project.id)}
 			<ProjectSection {project} reversed={i % 2 !== 0} />
 			{#if i < currentProjects.length - 1}
@@ -154,7 +199,8 @@
 	</div>
 
 	<section
-		class="py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
+		id="documentary"
+		class="scroll-mt-20 py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
 		aria-labelledby="mos-heading"
 		typeof="Organization"
 	>
@@ -253,7 +299,8 @@
 	</section>
 
 	<section
-		class="py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
+		id="archive"
+		class="scroll-mt-20 py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
 		aria-labelledby="earlier-heading"
 	>
 		<ScrollReveal>
@@ -331,7 +378,8 @@
 	</section>
 
 	<section
-		class="py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-3xl mx-auto"
+		id="contact"
+		class="scroll-mt-20 py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-3xl mx-auto"
 		aria-labelledby="contact-heading"
 	>
 		<ScrollReveal>

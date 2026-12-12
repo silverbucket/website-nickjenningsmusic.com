@@ -18,8 +18,9 @@
 </script>
 
 <section
-	class="py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
-	aria-labelledby="project-{project.id}"
+	id="project-{project.id}"
+	class="scroll-mt-20 py-12 md:py-16 lg:py-20 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
+	aria-labelledby="project-{project.id}-heading"
 	typeof="MusicGroup"
 >
 	{#if hasRichContent && project.image}
@@ -48,13 +49,13 @@
 					>
 						{project.genre}
 					</p>
-					<h2
-						id="project-{project.id}"
+					<h3
+						id="project-{project.id}-heading"
 						class="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight"
 						property="name"
 					>
 						{project.name}
-					</h2>
+					</h3>
 					{#if project.description}
 						<p class="mt-4 text-cream/80 leading-relaxed" property="description">
 							{project.description}
@@ -106,13 +107,13 @@
 					>
 						{project.genre}
 					</p>
-					<h2
-						id="project-{project.id}"
+					<h3
+						id="project-{project.id}-heading"
 						class="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight"
 						property="name"
 					>
 						{project.name}
-					</h2>
+					</h3>
 					{#if project.description}
 						<p class="mt-4 text-cream/80 leading-relaxed" property="description">
 							{project.description}
@@ -165,13 +166,13 @@
 				>
 					{project.genre}
 				</p>
-				<h2
-					id="project-{project.id}"
+				<h3
+					id="project-{project.id}-heading"
 					class="font-display text-2xl md:text-3xl lg:text-4xl tracking-tight"
 					property="name"
 				>
 					{project.name}
-				</h2>
+				</h3>
 				{#if project.links.length > 0}
 					<nav class="mt-6 flex flex-wrap justify-center gap-3" aria-label="{project.name} links">
 						{#each project.links as link (link.url)}
