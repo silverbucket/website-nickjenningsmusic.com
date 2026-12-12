@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ImagePosition, MusicProject } from '$lib/data/projects';
+	import { getNickRole, type ImagePosition, type MusicProject } from '$lib/data/projects';
 	import LinkPill from './LinkPill.svelte';
 	import ScrollReveal from './ScrollReveal.svelte';
 
@@ -14,6 +14,7 @@
 	};
 
 	const imagePosition = $derived(objectPositionClass[project.imagePosition ?? 'center']);
+	const nickRole = $derived(getNickRole(project));
 	const hasRichContent = $derived(!!project.description || !!project.members || !!project.albums);
 </script>
 
@@ -43,11 +44,11 @@
 			</div>
 			<div class="{reversed ? 'lg:order-1' : 'lg:order-2'} lg:col-span-2">
 				<ScrollReveal delay={150}>
-					<p
-						class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3"
-						property="genre"
-					>
-						{project.genre}
+					<p class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3">
+						<span property="genre">{project.genre}</span>
+						{#if nickRole}
+							<span class="text-cream/70"> · {nickRole}</span>
+						{/if}
 					</p>
 					<h3
 						id="project-{project.id}-heading"
@@ -64,9 +65,14 @@
 					{#if project.members}
 						<ul class="mt-6 space-y-1" aria-label="Band members">
 							{#each project.members as member (member.name)}
+								{@const isNick = member.name === 'Nick Jennings'}
 								<li class="text-sm" typeof="Person" property="member">
-									<span class="text-cream/90" property="name">{member.name}</span>
-									<span class="text-muted"> — <span property="roleName">{member.role}</span></span>
+									<span class={isNick ? 'text-gold font-medium' : 'text-cream/90'} property="name"
+										>{member.name}</span
+									>
+									<span class={isNick ? 'text-cream/85' : 'text-muted'}>
+										— <span property="roleName">{member.role}</span></span
+									>
 								</li>
 							{/each}
 						</ul>
@@ -101,11 +107,11 @@
 		<div class="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-10 lg:gap-16 items-start">
 			<div class="lg:col-span-3 {reversed ? 'lg:order-2' : 'lg:order-1'}">
 				<ScrollReveal>
-					<p
-						class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3"
-						property="genre"
-					>
-						{project.genre}
+					<p class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3">
+						<span property="genre">{project.genre}</span>
+						{#if nickRole}
+							<span class="text-cream/70"> · {nickRole}</span>
+						{/if}
 					</p>
 					<h3
 						id="project-{project.id}-heading"
@@ -122,9 +128,14 @@
 					{#if project.members}
 						<ul class="mt-6 space-y-1" aria-label="Band members">
 							{#each project.members as member (member.name)}
+								{@const isNick = member.name === 'Nick Jennings'}
 								<li class="text-sm" typeof="Person" property="member">
-									<span class="text-cream/90" property="name">{member.name}</span>
-									<span class="text-muted"> — <span property="roleName">{member.role}</span></span>
+									<span class={isNick ? 'text-gold font-medium' : 'text-cream/90'} property="name"
+										>{member.name}</span
+									>
+									<span class={isNick ? 'text-cream/85' : 'text-muted'}>
+										— <span property="roleName">{member.role}</span></span
+									>
 								</li>
 							{/each}
 						</ul>
@@ -160,11 +171,11 @@
 		<!-- Compact layout: genre + name + links -->
 		<ScrollReveal>
 			<div class="text-center max-w-xl mx-auto">
-				<p
-					class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3"
-					property="genre"
-				>
-					{project.genre}
+				<p class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3">
+					<span property="genre">{project.genre}</span>
+					{#if nickRole}
+						<span class="text-cream/70"> · {nickRole}</span>
+					{/if}
 				</p>
 				<h3
 					id="project-{project.id}-heading"

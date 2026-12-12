@@ -13,13 +13,8 @@
 		collaborations,
 		musicOfSenegal,
 		albumAppearances,
-		type MusicProject
+		getNickRole
 	} from '$lib/data/projects';
-
-	function getProjectRole(project: MusicProject): string {
-		const nick = project.members?.find((member) => member.name === 'Nick Jennings');
-		return nick ? nick.role : 'Solo';
-	}
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -168,6 +163,7 @@
 					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-5xl mx-auto"
 				>
 					{#each currentProjects as project (project.id)}
+						{@const role = getNickRole(project)}
 						<a
 							href="#project-{project.id}"
 							class="group flex flex-col justify-between border border-cream/10 rounded-sm px-4 py-3 bg-surface-elevated/60 hover:border-gold/40 transition-colors duration-200"
@@ -176,7 +172,7 @@
 								{project.name}
 							</span>
 							<span class="mt-1 text-xs text-muted leading-snug">
-								{project.genre} · {getProjectRole(project)}
+								{project.genre}{#if role} · {role}{/if}
 							</span>
 						</a>
 					{/each}
@@ -200,45 +196,62 @@
 
 	<section
 		id="documentary"
-		class="scroll-mt-20 py-16 md:py-24 lg:py-32 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
-		aria-labelledby="mos-heading"
-		typeof="Organization"
+		class="scroll-mt-20 py-16 md:py-24 lg:py-28 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto"
+		aria-labelledby="documentary-heading"
 	>
-		<div class="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-10 lg:gap-16 items-center">
-			<div class="lg:col-span-3 overflow-hidden rounded-sm">
-				<ScrollReveal>
-					<img
-						src={musicOfSenegal.image}
-						width="1127"
-						height="870"
-						alt={musicOfSenegal.imageAlt}
-						property="image"
-						loading="lazy"
-						class="w-full aspect-[3/2] object-cover brightness-[0.96] transition-all duration-700 hover:brightness-100 hover:scale-[1.02]"
-					/>
-				</ScrollReveal>
+		<ScrollReveal>
+			<h2
+				id="documentary-heading"
+				class="font-display text-2xl md:text-3xl tracking-tight text-center mb-10 md:mb-14"
+			>
+				Documentary &amp; Field Work
+			</h2>
+		</ScrollReveal>
+		<article
+			class="border border-cream/10 rounded-sm bg-surface-elevated/60 p-6 md:p-10 lg:p-12"
+			aria-labelledby="mos-heading"
+			typeof="Organization"
+		>
+			<div class="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-10 lg:gap-14 items-center">
+				<div class="lg:col-span-3 overflow-hidden rounded-sm">
+					<ScrollReveal>
+						<img
+							src={musicOfSenegal.image}
+							width="1127"
+							height="870"
+							alt={musicOfSenegal.imageAlt}
+							property="image"
+							loading="lazy"
+							class="w-full aspect-[3/2] object-cover brightness-[0.96] transition-all duration-700 hover:brightness-100 hover:scale-[1.02]"
+						/>
+					</ScrollReveal>
+				</div>
+				<div class="lg:col-span-2">
+					<ScrollReveal delay={150}>
+						<p class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3">
+							Music Documentary <span class="text-cream/70">· {musicOfSenegal.role}</span>
+						</p>
+						<h3
+							id="mos-heading"
+							class="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight"
+							property="name"
+						>
+							{musicOfSenegal.name}
+						</h3>
+						<p class="mt-4 text-cream/80 leading-relaxed" property="description">
+							{musicOfSenegal.description}
+						</p>
+						{#if musicOfSenegal.links.length > 0}
+							<nav class="mt-8 flex flex-wrap gap-3" aria-label="Music of Senegal links">
+								{#each musicOfSenegal.links as link (link.url)}
+									<LinkPill label={link.label} url={link.url} />
+								{/each}
+							</nav>
+						{/if}
+					</ScrollReveal>
+				</div>
 			</div>
-			<div class="lg:col-span-2">
-				<ScrollReveal delay={150}>
-					<p class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-3">
-						Music Documentary
-					</p>
-					<h2 id="mos-heading" class="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight" property="name">
-						{musicOfSenegal.name}
-					</h2>
-					<p class="mt-4 text-cream/80 leading-relaxed" property="description">
-						{musicOfSenegal.description}
-					</p>
-					{#if musicOfSenegal.links.length > 0}
-						<nav class="mt-8 flex flex-wrap gap-3" aria-label="Music of Senegal links">
-							{#each musicOfSenegal.links as link (link.url)}
-								<LinkPill label={link.label} url={link.url} />
-							{/each}
-						</nav>
-					{/if}
-				</ScrollReveal>
-			</div>
-		</div>
+		</article>
 	</section>
 
 	<section
