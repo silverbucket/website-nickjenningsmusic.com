@@ -25,6 +25,7 @@ export interface MusicProject {
 	id: string;
 	name: string;
 	genre: string;
+	role?: string;
 	description?: string;
 	members?: { name: string; role: string }[];
 	image?: string;
@@ -35,6 +36,11 @@ export interface MusicProject {
 	albums?: Album[];
 	links: ProjectLink[];
 	current: boolean;
+}
+
+export function getNickRole(project: MusicProject): string | undefined {
+	if (project.role) return project.role;
+	return project.members?.find((member) => member.name === 'Nick Jennings')?.role;
 }
 
 export const projects: MusicProject[] = [
@@ -180,6 +186,7 @@ export const projects: MusicProject[] = [
 		id: 'hurphendale',
 		name: 'Hurphendale',
 		genre: 'Experimental Electronica',
+		role: 'Production, Synths & Beats',
 		description:
 			'Solo electronic project. Melodic ideas blended and layered, spun into the gravity wells of glitchy electronic beats.',
 		image: '/images/hurphendale.jpg',
@@ -353,8 +360,9 @@ export const pastProjects = projects.filter((p) => !p.current);
 
 export const musicOfSenegal = {
 	name: 'Music of Senegal',
+	role: 'Founder · Since 2019',
 	description:
-		'A documentary initiative showcasing the stories and talents of musicians throughout Senegal through short music documentaries. Founded in 2019.',
+		'A documentary initiative I founded in 2019 to showcase the stories and talents of musicians throughout Senegal through short music documentaries.',
 	image: '/images/music-of-senegal.jpg',
 	imageAlt: 'Musicians performing in Senegal — kora player and singers',
 	links: [
