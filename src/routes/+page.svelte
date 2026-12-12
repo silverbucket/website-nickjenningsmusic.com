@@ -79,7 +79,7 @@
 				Originally from Northern California, I'm a multi-instrumentalist working across old-time
 				folk, bluegrass, dark country, post-punk, and experimental electronica.
 			</p>
-			<p class="mt-4 text-cream/70 leading-relaxed md:text-lg md:leading-relaxed" property="description">
+			<p class="mt-4 text-cream/80 leading-relaxed md:text-lg md:leading-relaxed" property="description">
 				Together with my wife Eliška, I front Table Mountain String Band alongside other groups
 				and collaborations around Prague.
 			</p>
@@ -88,44 +88,44 @@
 				aria-label="Liner notes"
 			>
 				<div>
-					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
 						Based in
 					</dt>
-					<dd class="text-sm text-cream/70 leading-relaxed">
+					<dd class="text-sm text-cream/80 leading-relaxed">
 						<span property="homeLocation" typeof="Place"
 							><span property="name">Prague, Czech Republic</span></span
 						>
 					</dd>
 				</div>
 				<div>
-					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
 						Instruments
 					</dt>
-					<dd class="text-sm text-cream/70 leading-relaxed">
+					<dd class="text-sm text-cream/80 leading-relaxed">
 						Clawhammer banjo, upright bass, drums, guitar, resonator, synths
 					</dd>
 				</div>
 				<div>
-					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
 						Active since
 					</dt>
-					<dd class="text-sm text-cream/70 leading-relaxed">
+					<dd class="text-sm text-cream/80 leading-relaxed">
 						Late 1990s — SF Bay Area &amp; Prague
 					</dd>
 				</div>
 				<div>
-					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
 						Touring
 					</dt>
-					<dd class="text-sm text-cream/70 leading-relaxed">
+					<dd class="text-sm text-cream/80 leading-relaxed">
 						14 countries across Europe &amp; North America
 					</dd>
 				</div>
 				<div class="sm:col-span-2">
-					<dt class="text-[10px] tracking-widest-plus uppercase text-gold/80 mb-1">
+					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
 						Selected stages &amp; collaborations
 					</dt>
-					<dd class="text-sm text-cream/70 leading-relaxed">
+					<dd class="text-sm text-cream/80 leading-relaxed">
 						Performed with Jarda Svoboda and Joe Vickers; shared bills with The Plastic People of
 						the Universe, Psí vojáci, Slim Cessna's Auto Club, Traband, Frog Eyes, O'Death,
 						Division Men, and others.
@@ -168,7 +168,7 @@
 						alt={musicOfSenegal.imageAlt}
 						property="image"
 						loading="lazy"
-						class="w-full aspect-[3/2] object-cover grayscale transition-all duration-700 hover:grayscale-0 hover:scale-[1.02]"
+						class="w-full aspect-[3/2] object-cover brightness-[0.96] transition-all duration-700 hover:brightness-100 hover:scale-[1.02]"
 					/>
 				</ScrollReveal>
 			</div>
@@ -180,7 +180,7 @@
 					<h2 id="mos-heading" class="font-display text-3xl md:text-4xl lg:text-5xl tracking-tight" property="name">
 						{musicOfSenegal.name}
 					</h2>
-					<p class="mt-4 text-cream/70 leading-relaxed" property="description">
+					<p class="mt-4 text-cream/80 leading-relaxed" property="description">
 						{musicOfSenegal.description}
 					</p>
 					{#if musicOfSenegal.links.length > 0}
@@ -234,7 +234,7 @@
 								{collab.name}
 							</h3>
 							{#if collab.description}
-								<p class="mt-3 text-sm text-cream/50 leading-relaxed" property="description">
+								<p class="mt-3 text-sm text-cream/75 leading-relaxed" property="description">
 									{collab.description}
 								</p>
 							{/if}
@@ -306,7 +306,7 @@
 									alt={appearance.imageAlt || appearance.album}
 									loading="lazy"
 									decoding="async"
-									class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
+									class="w-full h-full object-cover brightness-[0.96] transition-all duration-700 group-hover:brightness-100"
 								/>
 							</div>
 						{/if}
@@ -317,7 +317,7 @@
 							<h3 class="font-display text-xl md:text-2xl tracking-tight">
 								{appearance.artist}
 							</h3>
-							<p class="mt-3 text-sm text-cream/50 leading-relaxed">
+							<p class="mt-3 text-sm text-cream/75 leading-relaxed">
 								<em>{appearance.album}</em> ({appearance.year}) — {appearance.role}
 							</p>
 							<nav class="mt-5 flex flex-wrap gap-2" aria-label="{appearance.artist} links">
@@ -339,26 +339,26 @@
 				<div class="w-12 h-px bg-gold/20"></div>
 			</div>
 			<div class="flex flex-col items-center text-center">
-				<div class="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden mb-8">
+				<div class="w-64 sm:w-72 md:w-80 aspect-[4/3] rounded-sm overflow-hidden mb-8 border border-cream/10">
 					<img
 						src="/images/nick-jennings.jpg"
 						width="1080"
 						height="1080"
-						alt="Nick Jennings with banjo"
+						alt="Nick Jennings playing banjo on a Prague tram floor with a boxer dog"
 						loading="lazy"
-						class="w-full h-full object-cover"
+						class="w-full h-full object-cover object-bottom"
 					/>
 				</div>
 				<h2 id="contact-heading" class="font-display text-2xl md:text-3xl tracking-tight">
 					Get in Touch
 				</h2>
-				<p class="mt-4 text-cream/50 leading-relaxed max-w-md">
+				<p class="mt-4 text-cream/75 leading-relaxed max-w-md">
 					I'd love to hear from you — open to show bookings, session work (banjo, upright bass,
 					drums, synths), collaborations, or just saying hello.
 				</p>
 				<a
 					href="mailto:info@nickjenningsmusic.com"
-					class="mt-6 inline-block text-gold/80 hover:text-gold transition-colors duration-300 tracking-wide text-sm"
+					class="mt-6 inline-block text-gold hover:text-gold-light transition-colors duration-300 tracking-wide text-sm"
 					aria-label="Send email to info@nickjenningsmusic.com"
 				>
 					info@nickjenningsmusic.com

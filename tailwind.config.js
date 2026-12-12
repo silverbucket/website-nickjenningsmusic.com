@@ -4,12 +4,12 @@ export default {
 	theme: {
 		extend: {
 			colors: {
-				surface: '#0a0a0a',
-				'surface-elevated': '#141414',
+				surface: '#12110f',
+				'surface-elevated': '#1b1916',
 				cream: '#f5f0e8',
-				gold: '#c8a96e',
-				'gold-light': '#d4b97e',
-				muted: '#6b6b6b'
+				gold: '#cfa766',
+				'gold-light': '#dcba7e',
+				muted: '#9b948a'
 			},
 			fontFamily: {
 				display: ['"Playfair Display"', 'Georgia', 'serif'],

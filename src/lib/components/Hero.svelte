@@ -5,22 +5,22 @@
 			<!-- Vinyl record mark -->
 			<div class="hero-record">
 				<svg viewBox="-44 -48 88 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-					<circle cx="0" cy="0" r="38" fill="none" stroke="#c8a96e" stroke-width="0.4" opacity="0.15"/>
-					<circle cx="0" cy="0" r="34" fill="none" stroke="#c8a96e" stroke-width="0.3" opacity="0.2"/>
-					<circle cx="0" cy="0" r="30" fill="none" stroke="#c8a96e" stroke-width="0.3" opacity="0.25"/>
-					<circle cx="0" cy="0" r="26" fill="none" stroke="#c8a96e" stroke-width="0.4" opacity="0.3"/>
-					<circle cx="0" cy="0" r="36" fill="none" stroke="#c8a96e" stroke-width="0.2" stroke-dasharray="1.5 3" opacity="0.12"/>
-					<circle cx="0" cy="0" r="32" fill="none" stroke="#c8a96e" stroke-width="0.2" stroke-dasharray="1 2.5" opacity="0.1"/>
-					<circle cx="0" cy="0" r="28" fill="none" stroke="#c8a96e" stroke-width="0.2" stroke-dasharray="2 4" opacity="0.1"/>
-					<circle cx="0" cy="0" r="40" fill="none" stroke="#c8a96e" stroke-width="1" opacity="0.4"/>
-					<circle cx="0" cy="0" r="16" fill="none" stroke="#c8a96e" stroke-width="0.6" opacity="0.5"/>
-					<circle cx="0" cy="0" r="15" fill="#0a0a0a" stroke="none"/>
-					<circle cx="0" cy="0" r="15" fill="none" stroke="#c8a96e" stroke-width="0.3" opacity="0.3"/>
-					<circle cx="0" cy="0" r="2" fill="#c8a96e" opacity="0.3"/>
+					<circle cx="0" cy="0" r="38" fill="none" stroke="#cfa766" stroke-width="0.4" opacity="0.15"/>
+					<circle cx="0" cy="0" r="34" fill="none" stroke="#cfa766" stroke-width="0.3" opacity="0.2"/>
+					<circle cx="0" cy="0" r="30" fill="none" stroke="#cfa766" stroke-width="0.3" opacity="0.25"/>
+					<circle cx="0" cy="0" r="26" fill="none" stroke="#cfa766" stroke-width="0.4" opacity="0.3"/>
+					<circle cx="0" cy="0" r="36" fill="none" stroke="#cfa766" stroke-width="0.2" stroke-dasharray="1.5 3" opacity="0.12"/>
+					<circle cx="0" cy="0" r="32" fill="none" stroke="#cfa766" stroke-width="0.2" stroke-dasharray="1 2.5" opacity="0.1"/>
+					<circle cx="0" cy="0" r="28" fill="none" stroke="#cfa766" stroke-width="0.2" stroke-dasharray="2 4" opacity="0.1"/>
+					<circle cx="0" cy="0" r="40" fill="none" stroke="#cfa766" stroke-width="1" opacity="0.4"/>
+					<circle cx="0" cy="0" r="16" fill="none" stroke="#cfa766" stroke-width="0.6" opacity="0.5"/>
+					<circle cx="0" cy="0" r="15" fill="#12110f" stroke="none"/>
+					<circle cx="0" cy="0" r="15" fill="none" stroke="#cfa766" stroke-width="0.3" opacity="0.3"/>
+					<circle cx="0" cy="0" r="2" fill="#cfa766" opacity="0.3"/>
 
-					<line x1="28" y1="-42" x2="12" y2="-18" stroke="#c8a96e" stroke-width="1" opacity="0.3"/>
-					<circle cx="12" cy="-18" r="1.5" fill="#c8a96e" opacity="0.25"/>
-					<circle cx="30" cy="-44" r="3" fill="none" stroke="#c8a96e" stroke-width="0.6" opacity="0.2"/>
+					<line x1="28" y1="-42" x2="12" y2="-18" stroke="#cfa766" stroke-width="1" opacity="0.3"/>
+					<circle cx="12" cy="-18" r="1.5" fill="#cfa766" opacity="0.25"/>
+					<circle cx="30" cy="-44" r="3" fill="none" stroke="#cfa766" stroke-width="0.6" opacity="0.2"/>
 				</svg>
 			</div>
 
@@ -111,8 +111,7 @@
 		font-size: clamp(0.6rem, 1.2vw, 0.9rem);
 		letter-spacing: 0.32em;
 		text-transform: lowercase;
-		color: #c8a96e;
-		opacity: 0.55;
+		color: rgba(207, 167, 102, 0.85);
 		text-align: center;
 	}
 
@@ -144,28 +143,25 @@
 	.hero-rule {
 		width: 2.5rem;
 		height: 1px;
-		background: #c8a96e;
-		opacity: 0.25;
+		background: rgba(207, 167, 102, 0.4);
 		margin-top: 0.75rem;
 	}
 
 	.hero-sub {
 		font-family: 'Inter', system-ui, sans-serif;
-		font-size: 0.65rem;
+		font-size: 0.7rem;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
-		color: #f5f0e8;
-		opacity: 0.3;
+		color: rgba(245, 240, 232, 0.78);
 		margin-top: 0.75rem;
 	}
 
 	.hero-loc {
 		font-family: 'Inter', system-ui, sans-serif;
-		font-size: 0.6rem;
+		font-size: 0.65rem;
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
-		color: #f5f0e8;
-		opacity: 0.18;
+		color: rgba(245, 240, 232, 0.62);
 		margin-top: 0.25rem;
 	}
 
@@ -176,7 +172,7 @@
 		transform: translateX(-50%);
 		width: 1px;
 		height: 2rem;
-		background: linear-gradient(to bottom, rgba(200, 169, 110, 0.2), transparent);
+		background: linear-gradient(to bottom, rgba(207, 167, 102, 0.4), transparent);
 	}
 
 	/* Animation — slow theater-lights fade */

@@ -19,6 +19,8 @@ export interface Collaboration {
 	links: ProjectLink[];
 }
 
+export type ImagePosition = 'center' | 'left' | 'right' | 'top' | 'bottom';
+
 export interface MusicProject {
 	id: string;
 	name: string;
@@ -29,6 +31,7 @@ export interface MusicProject {
 	imageWidth?: number;
 	imageHeight?: number;
 	imageAlt?: string;
+	imagePosition?: ImagePosition;
 	albums?: Album[];
 	links: ProjectLink[];
 	current: boolean;
@@ -136,6 +139,7 @@ export const projects: MusicProject[] = [
 		imageWidth: 1600,
 		imageHeight: 756,
 		imageAlt: 'death ponee performing live',
+		imagePosition: 'left',
 		albums: [
 			{ title: 'Waiting for Rover', year: 2025 },
 			{ title: "Life's Great Uniform", year: 2019 }
@@ -182,6 +186,7 @@ export const projects: MusicProject[] = [
 		imageWidth: 1212,
 		imageHeight: 1212,
 		imageAlt: 'Hurphendale \u2014 Nick Jennings performing',
+		imagePosition: 'top',
 		albums: [{ title: 'Space Dust and Starlight', year: 2022 }],
 		links: [
 			{ label: 'Website', url: 'https://hurphendale.com' },
