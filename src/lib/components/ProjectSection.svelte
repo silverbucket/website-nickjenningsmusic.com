@@ -46,11 +46,6 @@
 					>
 						{project.name}
 					</h2>
-					{#if project.quote}
-						<p class="mt-4 text-muted italic font-display text-lg leading-relaxed">
-							{project.quote}
-						</p>
-					{/if}
 					{#if project.description}
 						<p class="mt-4 text-cream/70 leading-relaxed" property="description">
 							{project.description}
