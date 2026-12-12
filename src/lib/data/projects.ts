@@ -25,6 +25,7 @@ export interface MusicProject {
 	id: string;
 	name: string;
 	genre: string;
+	era?: string;
 	role?: string;
 	description?: string;
 	members?: { name: string; role: string }[];
@@ -41,6 +42,15 @@ export interface MusicProject {
 export function getNickRole(project: MusicProject): string | undefined {
 	if (project.role) return project.role;
 	return project.members?.find((member) => member.name === 'Nick Jennings')?.role;
+}
+
+export function getProjectEra(project: MusicProject): string | undefined {
+	if (project.era) return project.era;
+	if (!project.albums || project.albums.length === 0) return undefined;
+	const years = project.albums.map((album) => album.year);
+	const min = Math.min(...years);
+	const max = Math.max(...years);
+	return min === max ? String(min) : `${min}\u2013${max}`;
 }
 
 export const projects: MusicProject[] = [
@@ -319,6 +329,7 @@ export const projects: MusicProject[] = [
 		id: 'the-sads',
 		name: 'The Sads',
 		genre: 'Indie Folk',
+		era: '2000s',
 		description: 'An underground indie folk band active in the Prague music scene during the 2000s.',
 		links: [],
 		current: false
@@ -349,6 +360,7 @@ export const projects: MusicProject[] = [
 		id: 'namodn',
 		name: 'Namodn',
 		genre: 'Punk',
+		era: 'circa 1998',
 		description: 'A 3 piece punk band from the SF Bay Area, circa 1998.',
 		links: [],
 		current: false
@@ -357,6 +369,8 @@ export const projects: MusicProject[] = [
 
 export const currentProjects = projects.filter((p) => p.current);
 export const pastProjects = projects.filter((p) => !p.current);
+export const pastProjectsWithPhotos = pastProjects.filter((p) => !!p.image);
+export const earlierArchiveProjects = pastProjects.filter((p) => !p.image);
 
 export const musicOfSenegal = {
 	name: 'Music of Senegal',

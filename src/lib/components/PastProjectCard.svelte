@@ -1,24 +1,35 @@
 <script lang="ts">
-	import type { MusicProject } from '$lib/data/projects';
+	import { getNickRole, getProjectEra, type MusicProject } from '$lib/data/projects';
 	import CardImage from './CardImage.svelte';
 	import LinkPill from './LinkPill.svelte';
 
 	let { project }: { project: MusicProject } = $props();
+
+	const era = $derived(getProjectEra(project));
+	const nickRole = $derived(getNickRole(project));
 </script>
 
 <article
 	class="group h-full overflow-hidden border border-cream/5 rounded-sm bg-surface-elevated/50 transition-colors duration-300 hover:border-gold/20"
 	typeof="MusicGroup"
 >
-	<CardImage
-		src={project.image}
-		width={project.imageWidth}
-		height={project.imageHeight}
-		alt={project.imageAlt || project.name}
-	/>
+	{#if project.image}
+		<CardImage
+			src={project.image}
+			width={project.imageWidth}
+			height={project.imageHeight}
+			alt={project.imageAlt || project.name}
+		/>
+	{/if}
 	<div class="p-6 md:p-8">
-		<p class="text-[10px] tracking-widest-plus uppercase text-gold mb-2" property="genre">
-			{project.genre}
+		<p class="text-[10px] tracking-widest-plus uppercase text-gold mb-2">
+			<span property="genre">{project.genre}</span>
+			{#if era}
+				<span class="text-cream/65"> · {era}</span>
+			{/if}
+			{#if nickRole}
+				<span class="text-cream/65"> · {nickRole}</span>
+			{/if}
 		</p>
 		<h3 class="font-display text-xl md:text-2xl tracking-tight" property="name">
 			{project.name}
