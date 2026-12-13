@@ -9,13 +9,10 @@
 	import LinkPill from '$lib/components/LinkPill.svelte';
 	import {
 		currentProjects,
-		pastProjectsWithPhotos,
-		earlierArchiveProjects,
+		pastProjects,
 		collaborations,
 		musicOfSenegal,
-		albumAppearances,
-		getNickRole,
-		getProjectEra
+		albumAppearances
 	} from '$lib/data/projects';
 
 	const jsonLd = {
@@ -36,7 +33,7 @@
 				.map((link) => ({ '@type': 'WebPage', name: `${project.name} on ${link.label}`, url: link.url }))
 		),
 		description:
-			'Multi-instrumentalist based in Prague, Czech Republic, playing drums, bass, banjo, guitar and synths across a wide range of projects.',
+			'Multi-instrumentalist based in Prague, Czech Republic, playing drums, bass, banjo, fiddle, guitar and synths across a wide range of projects.',
 		url: 'https://nickjenningsmusic.com/',
 		image: 'https://nickjenningsmusic.com/images/nick-jennings.jpg',
 		email: 'info@nickjenningsmusic.com',
@@ -51,7 +48,7 @@
 <svelte:head>
 	<meta
 		name="description"
-		content="Nick Jennings is a multi-instrumentalist based in Prague, Czech Republic. Drums, bass, banjo, guitar and synths across old-time folk, post-punk, dark country, and electronica."
+		content="Nick Jennings is a multi-instrumentalist based in Prague, Czech Republic. Drums, bass, banjo, fiddle, guitar and synths across old-time folk, post-punk, dark country, and electronica."
 	/>
 	<meta property="og:title" content="Nick Jennings — Music" />
 	<meta
@@ -93,11 +90,11 @@
 				folk, bluegrass, dark country, post-punk, and experimental electronica.
 			</p>
 			<p class="mt-4 text-cream/80 leading-relaxed md:text-lg md:leading-relaxed" property="description">
-				Together with my wife Eliška, I front Table Mountain String Band alongside other groups
-				and collaborations around Prague.
+				Most of what I do happens with friends and longtime collaborators around Prague, moving
+				between acoustic string bands, louder club projects, and solo electronic work.
 			</p>
 			<dl
-				class="mt-10 pt-8 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 text-left"
+				class="mt-10 pt-8 border-t border-gold/15 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 text-left"
 				aria-label="Liner notes"
 			>
 				<div>
@@ -115,15 +112,7 @@
 						Instruments
 					</dt>
 					<dd class="text-sm text-cream/80 leading-relaxed">
-						Clawhammer banjo, upright bass, drums, guitar, resonator, synths
-					</dd>
-				</div>
-				<div>
-					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
-						Active since
-					</dt>
-					<dd class="text-sm text-cream/80 leading-relaxed">
-						Late 1990s — SF Bay Area &amp; Prague
+						Banjo, upright bass, drums, fiddle, guitar, synths
 					</dd>
 				</div>
 				<div>
@@ -134,7 +123,7 @@
 						14 countries across Europe &amp; North America
 					</dd>
 				</div>
-				<div class="sm:col-span-2">
+				<div class="sm:col-span-3">
 					<dt class="text-[10px] tracking-widest-plus uppercase text-gold mb-1">
 						Selected stages &amp; collaborations
 					</dt>
@@ -152,33 +141,14 @@
 	</section>
 
 	<section id="projects" class="scroll-mt-20" aria-labelledby="projects-heading">
-		<div class="pt-12 md:pt-16 pb-4 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+		<div class="pt-12 md:pt-16 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
 			<ScrollReveal>
 				<h2
 					id="projects-heading"
-					class="font-display text-2xl md:text-3xl tracking-tight text-center mb-8 md:mb-10"
+					class="font-display text-2xl md:text-3xl tracking-tight text-center"
 				>
 					Current Projects
 				</h2>
-				<nav
-					aria-label="Jump to current project"
-					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-w-5xl mx-auto"
-				>
-					{#each currentProjects as project (project.id)}
-						{@const role = getNickRole(project)}
-						<a
-							href="#project-{project.id}"
-							class="group flex flex-col justify-between border border-cream/10 rounded-sm px-4 py-3 bg-surface-elevated/60 hover:border-gold/40 transition-colors duration-200"
-						>
-							<span class="font-display text-base text-cream group-hover:text-gold transition-colors duration-200">
-								{project.name}
-							</span>
-							<span class="mt-1 text-xs text-muted leading-snug">
-								{project.genre}{#if role} · {role}{/if}
-							</span>
-						</a>
-					{/each}
-				</nav>
 			</ScrollReveal>
 		</div>
 
@@ -332,69 +302,12 @@
 			</h2>
 		</ScrollReveal>
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-			{#each pastProjectsWithPhotos as project, i (project.id)}
+			{#each pastProjects as project, i (project.id)}
 				<ScrollReveal delay={i * 100}>
 					<PastProjectCard {project} />
 				</ScrollReveal>
 			{/each}
 		</div>
-
-		{#if earlierArchiveProjects.length > 0}
-			<ScrollReveal>
-				<div class="mt-12 md:mt-16 pt-10 border-t border-cream/10">
-					<h3 class="text-[10px] md:text-xs tracking-widest-plus uppercase text-gold mb-6">
-						Earlier Archive
-					</h3>
-					<ul class="divide-y divide-cream/10" aria-label="Earlier archive projects">
-						{#each earlierArchiveProjects as project (project.id)}
-							{@const era = getProjectEra(project)}
-							{@const role = getNickRole(project)}
-							<li
-								class="py-5 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8"
-								typeof="MusicGroup"
-							>
-								<div class="md:w-32 shrink-0 text-xs tracking-wider uppercase text-muted">
-									{era ?? 'Archive'}
-								</div>
-								<div class="min-w-0 flex-1">
-									<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-										<h4 class="font-display text-lg md:text-xl tracking-tight" property="name">
-											{project.name}
-										</h4>
-										<span class="text-[10px] tracking-widest-plus uppercase text-gold">
-											<span property="genre">{project.genre}</span>
-											{#if role}
-												<span class="text-cream/65"> · {role}</span>
-											{/if}
-										</span>
-									</div>
-									{#if project.description}
-										<p class="mt-1.5 text-sm text-cream/75 leading-relaxed" property="description">
-											{project.description}
-										</p>
-									{/if}
-									{#if project.albums && project.albums.length > 0}
-										<p class="mt-1.5 text-xs text-muted italic">
-											{project.albums.map((a) => `${a.title} (${a.year})`).join(' · ')}
-										</p>
-									{/if}
-								</div>
-								{#if project.links.length > 0}
-									<nav
-										class="mt-2 md:mt-0 shrink-0 flex flex-wrap gap-2"
-										aria-label="{project.name} links"
-									>
-										{#each project.links as link (link.url)}
-											<LinkPill label={link.label} url={link.url} />
-										{/each}
-									</nav>
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</ScrollReveal>
-		{/if}
 	</section>
 
 	<section
