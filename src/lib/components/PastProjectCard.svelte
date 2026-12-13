@@ -27,9 +27,6 @@
 			{#if era}
 				<span class="text-cream/65"> · {era}</span>
 			{/if}
-			{#if nickRole}
-				<span class="text-cream/65"> · {nickRole}</span>
-			{/if}
 		</p>
 		<h3 class="font-display text-xl md:text-2xl tracking-tight" property="name">
 			{project.name}
@@ -37,6 +34,11 @@
 		{#if project.description}
 			<p class="mt-3 text-sm text-cream/75 leading-relaxed" property="description">
 				{project.description}
+			</p>
+		{/if}
+		{#if nickRole}
+			<p class="mt-3 text-xs text-muted">
+				Played {nickRole.toLowerCase()}
 			</p>
 		{/if}
 		{#if project.albums && project.albums.length > 0}

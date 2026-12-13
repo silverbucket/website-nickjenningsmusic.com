@@ -155,7 +155,6 @@ export const projects: MusicProject[] = [
 		imageWidth: 1600,
 		imageHeight: 756,
 		imageAlt: 'death ponee performing live',
-		imagePosition: 'left',
 		albums: [
 			{ title: 'Waiting for Rover', year: 2025 },
 			{ title: "Life's Great Uniform", year: 2019 }
@@ -238,6 +237,7 @@ export const projects: MusicProject[] = [
 		id: 'roye',
 		name: 'ROYE',
 		genre: 'Shoegaze / Indie',
+		role: 'Drums',
 		description: 'A dreampop shoegaze band based out of Prague.',
 		image: '/images/roye.jpg',
 		imageWidth: 866,
@@ -255,6 +255,7 @@ export const projects: MusicProject[] = [
 		id: 'holy-fanda',
 		name: 'Holy Fanda and the Reverends',
 		genre: 'Urban Hillbilly / Hardcore Americana',
+		role: 'Drums, Banjo & Bass',
 		description: 'Urban hillbilly and hardcore americana from Prague.',
 		image: '/images/holy-fanda.jpg',
 		imageWidth: 772,
@@ -277,6 +278,7 @@ export const projects: MusicProject[] = [
 		id: 'analog-mountain',
 		name: 'Analog Mountain',
 		genre: 'Dance Post-Punk',
+		role: 'Drums & Drum Machines',
 		description: 'Synth driven analog goodness.',
 		image: '/images/analog-mountain.jpg',
 		imageWidth: 720,
@@ -291,6 +293,7 @@ export const projects: MusicProject[] = [
 		id: 'ocean-versus-daughter',
 		name: 'Ocean Versus Daughter',
 		genre: 'Alternative / Indie',
+		role: 'Drums',
 		description:
 			'3 Americans, 1 Brit and 1 Czech who came together in Prague. Keyboard, cello, synthesizer, violin, drums and occasionally glockenspiel.',
 		image: '/images/ocean-versus-daughter.jpg',
@@ -307,6 +310,7 @@ export const projects: MusicProject[] = [
 		id: 'tower-of-dudes',
 		name: 'The Tower of Dudes',
 		genre: 'Gypsy Punk Accordion Rock',
+		role: 'Drums',
 		description:
 			'East meets West gypsy punk accordion rock. Lively stage presence and shotgun delivery inspiring frenzied dancing and reckless abandon.',
 		image: '/images/tower-of-dudes.jpg',
@@ -330,7 +334,12 @@ export const projects: MusicProject[] = [
 		name: 'The Sads',
 		genre: 'Indie Folk',
 		era: '2000s',
+		role: 'Bass',
 		description: 'An underground indie folk band active in the Prague music scene during the 2000s.',
+		image: '/images/the-sads.jpg',
+		imageWidth: 900,
+		imageHeight: 600,
+		imageAlt: 'The Sads — Pregnancy Scare album cover',
 		links: [],
 		current: false
 	},
@@ -339,6 +348,10 @@ export const projects: MusicProject[] = [
 		name: 'Zeroking',
 		genre: 'Garage Rock',
 		description: 'Garage rock four piece based in Prague.',
+		image: '/images/zeroking.jpg',
+		imageWidth: 604,
+		imageHeight: 401,
+		imageAlt: 'Zeroking performing live in Prague',
 		albums: [
 			{
 				title: 'Steve Shellingsworth Singing Kindergarten Ballads 500,000 A.D.',
@@ -348,29 +361,18 @@ export const projects: MusicProject[] = [
 		members: [
 			{ name: 'Mark Tierney', role: 'Vocals & Guitar' },
 			{ name: 'Jakub Kovtun', role: 'Drums' },
-			{ name: 'Nick Jennings', role: 'Guitar' },
+			{ name: 'Nick Jennings', role: 'Guitar & Bass' },
 			{ name: 'Selena Orkwis', role: 'Bass' }
 		],
 		links: [
 			{ label: 'YouTube', url: 'https://youtu.be/1nWqlqmFx2E?si=xIAHfNc5LQrgC8el' }
 		],
 		current: false
-	},
-	{
-		id: 'namodn',
-		name: 'Namodn',
-		genre: 'Punk',
-		era: 'circa 1998',
-		description: 'A 3 piece punk band from the SF Bay Area, circa 1998.',
-		links: [],
-		current: false
 	}
 ];
 
 export const currentProjects = projects.filter((p) => p.current);
 export const pastProjects = projects.filter((p) => !p.current);
-export const pastProjectsWithPhotos = pastProjects.filter((p) => !!p.image);
-export const earlierArchiveProjects = pastProjects.filter((p) => !p.image);
 
 export const musicOfSenegal = {
 	name: 'Music of Senegal',
